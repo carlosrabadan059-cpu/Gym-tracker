@@ -356,7 +356,7 @@ final class WorkoutManager: NSObject, ObservableObject {
 
         let timer = Timer(fire: end, interval: 0, repeats: false) { [weak self] _ in
             guard let manager = self else { return }
-            Task { @MainActor in manager.restFinished() }
+            Task { @MainActor in manager.restFinished(late: Date().timeIntervalSince(end) > 3) }
         }
         RunLoop.main.add(timer, forMode: .common)
         restTimer = timer
@@ -372,11 +372,14 @@ final class WorkoutManager: NSObject, ObservableObject {
 
     // Solo corre con la app despierta: es el aviso de cuando estás mirando el
     // reloj, donde la notificación va suprimida (ver willPresent).
-    private func restFinished() {
+    private func restFinished(late: Bool) {
         restTimer = nil
         restEndDate = nil
         UNUserNotificationCenter.current()
             .removePendingNotificationRequests(withIdentifiers: [Self.restNotificationId])
+        // App despertada tarde (muñeca bajada): la notificación local ya
+        // avisó a su hora; vibrar ahora sería un segundo aviso fuera de tiempo.
+        if late { return }
         // Un solo toque se pierde en plena serie; tres seguidos no.
         let device = WKInterfaceDevice.current()
         for i in 0..<3 {
