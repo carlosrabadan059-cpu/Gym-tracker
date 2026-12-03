@@ -77,7 +77,7 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
             call.reject("Falta endDate")
             return
         }
-        let message: [String: Any] = ["type": "restStart", "endDate": endDate]
+        let message: [String: Any] = ["type": "restStart", "endDate": endDate, "sent": Date().timeIntervalSince1970 * 1000]
         BridgeLog.add("restStart \(sessionState())")
         guard let session = reachableSession else {
             // Sin confirmación: avisa también el iPhone. Si el iPhone está
@@ -105,7 +105,7 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     }
 
     @objc func restCancel(_ call: CAPPluginCall) {
-        let message = ["type": "restCancel"]
+        let message: [String: Any] = ["type": "restCancel", "sent": Date().timeIntervalSince1970 * 1000]
         if let session = reachableSession {
             session.sendMessage(message, replyHandler: nil) { _ in session.transferUserInfo(message) }
         } else {

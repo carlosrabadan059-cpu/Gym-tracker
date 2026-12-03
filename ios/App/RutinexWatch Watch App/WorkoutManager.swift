@@ -387,7 +387,19 @@ final class WorkoutManager: NSObject, ObservableObject {
     }
 
     /// Devuelve la respuesta para el iPhone.
-    private func handle(type: String?, endDate endMs: Double?, via: String) -> [String: Any] {
+    /// Último restStart/restCancel aplicado (marca de envío del iPhone). Los
+    /// mensajes por transferUserInfo llegan tarde y desordenados respecto a
+    /// sendMessage: uno viejo no debe pisar a uno más nuevo.
+    private var lastRestStamp: Double = 0
+
+    private func handle(type: String?, endDate endMs: Double?, sent: Double?, via: String) -> [String: Any] {
+        if type == "restStart" || type == "restCancel", let sent {
+            guard sent >= lastRestStamp else {
+                EventLog.add("\(type ?? "?") viejo por \(via), se ignora")
+                return ["ok": true]
+            }
+            lastRestStamp = sent
+        }
         if type != "status" { EventLog.add("recibe \(type ?? "?") por \(via)") }
         switch type {
         case "restStart":
@@ -505,25 +517,28 @@ extension WorkoutManager: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
         let type = userInfo["type"] as? String
         let endMs = userInfo["endDate"] as? Double
+        let sent = userInfo["sent"] as? Double
         Task { @MainActor in
-            _ = self.handle(type: type, endDate: endMs, via: "userInfo")
+            _ = self.handle(type: type, endDate: endMs, sent: sent, via: "userInfo")
         }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         let type = message["type"] as? String
         let endMs = message["endDate"] as? Double
+        let sent = message["sent"] as? Double
         nonisolated(unsafe) let reply = replyHandler
         Task { @MainActor in
-            reply(self.handle(type: type, endDate: endMs, via: "mensaje"))
+            reply(self.handle(type: type, endDate: endMs, sent: sent, via: "mensaje"))
         }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         let type = message["type"] as? String
         let endMs = message["endDate"] as? Double
+        let sent = message["sent"] as? Double
         Task { @MainActor in
-            _ = self.handle(type: type, endDate: endMs, via: "mensaje")
+            _ = self.handle(type: type, endDate: endMs, sent: sent, via: "mensaje")
         }
     }
 }
