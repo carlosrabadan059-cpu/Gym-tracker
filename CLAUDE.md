@@ -153,7 +153,8 @@ Live plans live in `docs/`, versioned:
 - [docs/plan-trainer-improvements.md](docs/plan-trainer-improvements.md) — trainer side: full prescription (weight, rest, tempo, RIR, notes), scheduling, adherence tracking.
 - [docs/handoff-2026-10-08.md](docs/handoff-2026-10-08.md) — hasta el 2026-10-13: programa imprimible, pirámides, borradores, plantillas y duración del mesociclo, en web y en el iPhone/Watch.
 - [docs/handoff-2026-10-16.md](docs/handoff-2026-10-16.md) — hasta el 2026-10-26: aviso de Watch sin fuerza, imágenes del catálogo, cabeceras en iPad, web en Dokploy, arranque sin conexión, cómo desplegar en iPhone y Watch.
-- [docs/handoff-2026-11-03.md](docs/handoff-2026-11-03.md) — **estado actual** (hasta el 2026-11-04): revisión de entrenos, entreno pasado con fecha de hoy, datos corregidos, precarga del peso de la última vez, firma y aviso en el calendario.
+- [docs/handoff-2026-11-03.md](docs/handoff-2026-11-03.md) — hasta el 2026-11-04: revisión de entrenos, entreno pasado con fecha de hoy, datos corregidos, precarga del peso de la última vez, firma y aviso en el calendario.
+- [docs/handoff-2026-12-03.md](docs/handoff-2026-12-03.md) — **estado actual** (hasta el 2026-12-27): firma, descansos del Watch, iPhone 18 Pro y Dynamic Island.
 - [docs/remote-control.md](docs/remote-control.md) — manejar sesiones de Claude Code de varios proyectos desde el móvil (Remote Control, `tmux`).
 - [docs/plan-v4-premium.md](docs/plan-v4-premium.md) — **v4, proposal, not started**: premium plan (payments infra, readiness, full Watch, volume per muscle) and Pro for trainers (per-client tiers, weekly check-ins, churn risk).
 
