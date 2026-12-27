@@ -255,8 +255,7 @@ código real conectado a HealthKit/`workout_logs` (sin mock data):
   y como red de seguridad al desmontar `TrainingView`.
 - ✅ Validado en iPhone 13 Pro (iOS 26): banner en lock screen, cuenta atrás
   local, transición "¡Descanso terminado!", y desaparición al terminar.
-- ⏳ **Dynamic Island**: código presente, no probable en 13 Pro (sin
-  hardware). Pendiente de validar en 14 Pro o posterior.
+- ✅ **Dynamic Island**: validada en iPhone 18 Pro (2026-12-27).
 - ⏸️ **Caso "descanso acaba con el móvil bloqueado del todo" — descartado por
   ahora (2026-09-10).** La transición a `restFinished` la dispara JS, que se
   suspende con la pantalla apagada. Para actualizar la tarjeta sin abrir la
@@ -614,10 +613,9 @@ a propósito, para que quede como referencia y no se reabra sin motivo:
 
 - **Fase 0-3**: cerradas y validadas en dispositivo real (ver arriba).
 - **Fase 4 (Live Activity)**: foreground/local hecho y validado en real
-  (iPhone 13 Pro). Dos puntos quedan fuera, ambos por decisión explícita:
-  - **Dynamic Island**: código presente, sin hardware (14 Pro o posterior)
-    para validar. No es un defecto — se confirma en cuanto haya hardware,
-    sin tocar código.
+  (iPhone 13 Pro). Estado de los dos puntos que quedaron fuera:
+  - **Dynamic Island**: validada en iPhone 18 Pro (2026-12-27); hizo falta
+    corregir que el temporizador manual no actualizaba la Activity.
   - **Actualizar la Live Activity con la pantalla apagada del todo**:
     descartado (2026-09-10). Exigiría canal push APNs `liveactivity`
     aparte del Web Push actual (capability nueva, clave `.p8`, Edge
