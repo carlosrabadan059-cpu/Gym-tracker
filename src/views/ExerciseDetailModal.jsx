@@ -372,13 +372,6 @@ export const ExerciseDetailModal = ({ exercise, initialLog, lastLog, bestOneRm =
             hapticSetComplete();
             scheduleEndBeep(dur);
             scheduleSWNotification(target, false, sessionId); // Schedule END notification
-            updateWorkoutActivity({
-                exerciseName: exercise.name,
-                currentSet: index + 1,
-                totalSets: parseInt(exercise.series) || 3,
-                phase: 'resting',
-                restEndDate: target,
-            });
             cancelRestEnd(sessionId - 1);
             scheduleRestEnd({ userId: user?.id, targetTime: target, sessionId });
         }
@@ -453,6 +446,28 @@ export const ExerciseDetailModal = ({ exercise, initialLog, lastLog, bestOneRm =
         }
     }, [cancelScheduledEndBeep, playBeep]);
 
+    // La Live Activity sigue al temporizador, venga de donde venga (serie
+    // marcada, botón manual, cambio de duración o descanso restaurado).
+    const activityRestRef = useRef(null);
+    useEffect(() => {
+        if (timerActive && targetTime) {
+            activityRestRef.current = targetTime;
+            const totalSets = parseInt(exercise.series) || 3;
+            const done = Object.values(completedSets).filter(Boolean).length;
+            updateWorkoutActivity({
+                exerciseName: exercise.name,
+                currentSet: Math.min(done || 1, totalSets),
+                totalSets,
+                phase: 'resting',
+                restEndDate: targetTime,
+            });
+        } else if (activityRestRef.current) {
+            updateWorkoutActivity({ phase: Date.now() >= activityRestRef.current ? 'restFinished' : 'training' });
+            activityRestRef.current = null;
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al arrancar o parar el descanso
+    }, [timerActive, targetTime]);
+
     useEffect(() => {
         let interval = null;
 
@@ -469,7 +484,6 @@ export const ExerciseDetailModal = ({ exercise, initialLog, lastLog, bestOneRm =
         
                     ensureEndBeepPlayed();
                     hapticRestEnd();
-                    updateWorkoutActivity({ phase: 'restFinished' });
                     setTimeout(() => setTimeLeft(timerStateRef.current.selectedDuration), 2000);
                 }
             }, 500);

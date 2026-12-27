@@ -73,7 +73,7 @@ private struct CountdownOrLabel: View {
 
     var body: some View {
         if context.state.phase == "resting", let end = context.state.restEndDate {
-            Text(timerInterval: Date.now...end, countsDown: true)
+            Text(timerInterval: Date.now...max(end, .now), countsDown: true)
                 .font(style)
                 .monospacedDigit()
         } else if context.state.phase == "restFinished" {
